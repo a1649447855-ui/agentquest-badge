@@ -1,0 +1,19 @@
+name: Test PNG codec
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Run round-trip tests
+        run: python3 test_roundtrip.py
+      - name: Compose fails without a screenshot (expected)
+        run: |
+          if python3 main.py; then echo "ERROR: compose should fail without assets/agentquest-profile.png"; exit 1; else echo "compose correctly stops without a screenshot"; fi
